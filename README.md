@@ -1,44 +1,52 @@
-🚀 Code Review Workflow Engine (FastAPI)
+# 📘 CodeLoop
+A Lightweight Workflow Engine for Automated Code Review (FastAPI)
 
-A lightweight workflow automation engine built with FastAPI, designed to run multi-step graph-based flows with shared state, tools, and logs.
+CodeLoop is a backend workflow engine built using FastAPI.
+It allows defining node-based workflows, connecting them through edges, maintaining shared state, and executing the entire pipeline through API calls.
 
-This project includes a sample workflow: a Code Review Mini-Agent that analyzes Python code, detects issues, evaluates complexity, and iteratively improves the quality score until a target threshold is reached.
+A sample workflow — Code Review Mini-Agent — is included. It analyzes Python code, calculates complexity, detects issues, and iteratively improves the quality score until a threshold is met.
 
-⭐ Features
+## ✨ Features
 
-🔗 Graph-based workflow engine (nodes, edges, shared state)
+Modular workflow/graph engine
 
-🧩 Reusable tool registry (code smell detection, complexity analysis, etc.)
+Nodes, edges, shared workflow state
 
-🔁 Looping support until quality threshold is met
+Reusable tool registry
 
-⚡ FastAPI Backend with interactive Swagger UI
+Loop-based execution until a condition is satisfied
 
-📝 Execution logs for every step in the workflow
+Clear, structured execution logs
 
-🧱 Clean, modular architecture
+FastAPI endpoints for:
 
-📁 Project Structure
+Creating workflows
+
+Running workflows
+
+Checking workflow state
+
+## 📁 Project Structure
 app/
-├── main.py                        # FastAPI application and API routes
+├── main.py                        # FastAPI application
 ├── engine/
-│   └── graph_engine.py            # Core GraphEngine implementation
+│   └── graph_engine.py            # Core workflow engine
 ├── workflows/
-│   └── code_review_workflow.py    # Sample workflow definitions
+│   └── code_review_workflow.py    # Sample code review workflow
 ├── registry/
-│   └── tools.py                   # Reusable tool functions
+│   └── tools.py                   # Tool functions for analysis
 └── models/
-    └── schemas.py                 # Pydantic models for requests/responses
+    └── schemas.py                 # Pydantic request/response models
 
-requirements.txt                   # Dependencies
-README.md                          # Documentation
+requirements.txt
+README.md
 
-🔧 Installation
-1️⃣ Clone the repository
-git clone https://github.com/yourusername/your-repo-name.git
-cd your-repo-name
+## ⚙️ Installation
+1. Clone the repository
+git clone https://github.com/Afrin2627/CodeLoop.git
+cd CodeLoop
 
-2️⃣ Create a virtual environment (recommended)
+2. Create a virtual environment (recommended)
 python -m venv venv
 
 
@@ -46,85 +54,79 @@ Activate:
 
 Windows
 
-.\venv\Scripts\Activate.ps1
+.\venv\Scripts\activate
 
 
 Mac/Linux
 
 source venv/bin/activate
 
-3️⃣ Install dependencies
+3. Install dependencies
 pip install -r requirements.txt
 
-▶️ Running the Server
-python -m uvicorn app.main:app --reload
+## ▶️ Running the Server
+uvicorn app.main:app --reload
 
 
-API Docs:
+Open Swagger UI:
 👉 http://127.0.0.1:8000/docs
 
-(Open in browser to test endpoints interactively)
-
-🌐 API Endpoints
+## 🌐 API Endpoints
 Method	Endpoint	Description
-POST	/graph/create	Create a new workflow graph
-POST	/graph/run	Run a workflow with initial state
-GET	/graph/state/{run_id}	Get the current state + logs
-🧠 Sample Workflow: Code Review Mini-Agent
+POST	/graph/create	Create a new workflow
+POST	/graph/run	Run workflow with initial state
+GET	/graph/state/{run_id}	Check workflow status & logs
+## 🧠 Sample Workflow: Code Review Mini-Agent
 
-This workflow performs:
+The workflow performs:
 
 Extract functions from Python code
 
-Analyze complexity
+Compute code complexity
 
-Detect common issues (prints, TODOs, unused code)
+Detect basic issues
 
 Suggest improvements
 
 Loop until quality_score >= threshold
 
-Example input:
-
+Example request:
 {
-  "graph_id": "<your_graph_id>",
+  "graph_id": "<id>",
   "initial_state": {
     "code": "print('Hello')\n# TODO improve\nfor i in range(5): pass",
     "threshold": 7
   }
 }
 
-🧪 How to Test
-1️⃣ Create a workflow
+## 🧪 How to Test
 
-Use /graph/create → copy the returned graph_id.
+Create a workflow
 
-2️⃣ Run the workflow
+Run it with your Python code
 
-Use /graph/run → provide your initial code and threshold.
+Check the state using the returned run_id
 
-3️⃣ Check the state
+The state includes:
 
-Call:
-GET /graph/state/{run_id}
-to see:
+Current quality score
 
-Current state
+Logs for each step
 
-Logs
+Improvement suggestions
 
-Quality score
-
-Suggested improvements
-
-🚀 Possible Future Improvements
+## 🚀 Future Enhancements
 
 Async workflow execution
 
-Real-time WebSocket log streaming
+WebSocket-based live logs
 
-Persistent graph/run storage (SQLite/Postgres)
+Persistent graph + run storage (SQLite/Postgres)
 
 Conditional branching
 
-Unit tests & validation
+Unit tests
+
+## 📄 License
+
+This project is created for educational and internship purposes.
